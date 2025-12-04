@@ -1,0 +1,999 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>PartTimeJobsKorea — Student Jobs (White & Blue)</title>
+    <meta name="description" content="PartTimeJobsKorea — find part-time work in Korea. Daejeon-focused listings, visa guidance, and smooth UX." />
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        :root{
+            /* New Color Theme: White and Blue */
+            --bg: #f8faff; /* Very light blue/off-white */
+            --card: #ffffff;
+            --primary-blue: #007bff; /* Main Blue */
+            --primary-light: #52a6ff; /* Lighter Blue */
+            --accent-red: #ff3b30; /* Accent for CTA/Sign up */
+            --success-green: #28a745; /* New for notifications */
+            --muted: #6c757d;
+            --shadow: 0 10px 30px rgba(0, 50, 100, 0.08); /* Lighter, blue-tinted shadow */
+            --radius: 12px;
+            --transition-speed: 0.35s;
+            font-family:'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+        }
+        
+        /* Base Reset & Typography */
+        *{box-sizing:border-box}
+        html,body{height:100%}
+        body{margin:0;background:var(--bg);color:#212529;-webkit-font-smoothing:antialiased;line-height:1.6;}
+        
+        /* Utility for Transitions */
+        .transition-ease{transition:all var(--transition-speed) ease-out;}
+
+        /* Header & Navigation */
+        header{
+            position:sticky;top:0;z-index:80;
+            background:rgba(255,255,255,0.95);
+            backdrop-filter:blur(10px);
+            display:flex;align-items:center;gap:24px;
+            padding:16px 32px;
+            box-shadow:0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        .brand{display:flex;gap:10px;align-items:center;cursor:pointer;}
+        /* Logo styling adjusted to hold the image */
+        .logo{
+            width:40px;height:40px;border-radius:8px;
+            background:white; 
+            display:flex;align-items:center;justify-content:center;
+            padding: 2px;
+            box-shadow: 0 2px 5px rgba(0,123,255,0.2);
+            overflow: hidden;
+        }
+        /* Style for the actual site logo image (logo.jpg) */
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; 
+        }
+        .brand h1{margin:0;font-size:18px;font-weight:700;}
+        .brand .subtitle{font-size:12px;color:var(--muted);margin-top:-2px;}
+        nav{margin-left:auto;display:flex;gap:16px;align-items:center}
+        nav button{
+            background:transparent;border:0;padding:10px 14px;
+            border-radius:8px;font-weight:600;
+            color:#495057;cursor:pointer;
+            transition:color var(--transition-speed);
+        }
+        nav button:hover{color:var(--primary-blue);}
+        nav button.active{
+            color:var(--primary-blue);
+            box-shadow:0 2px 0 0 var(--primary-blue);
+            background:rgba(0,123,255,0.05);
+            transform:translateY(-1px);
+        }
+        .btn-signup{
+            background:linear-gradient(90deg,var(--accent-red),#ff7e72) !important;
+            color:white !important;
+            font-weight:700 !important;
+            padding:10px 18px !important;
+            box-shadow:var(--shadow) !important;
+            transition:transform 0.2s;
+        }
+        .btn-signup:hover{transform:translateY(-2px) scale(1.02);}
+
+        /* Main Content Layout */
+        main{max-width:1200px;margin:32px auto;padding:0 24px}
+
+        /* Hero Section */
+        .hero{
+            display:flex;gap:30px;align-items:center;margin-bottom:30px;
+            background:var(--card);padding:30px;border-radius:var(--radius);
+            box-shadow:var(--shadow);
+            overflow:hidden;
+            position:relative;
+        }
+        .hero-left{
+            flex:1;z-index:10;
+            /* FIX: add right padding to prevent hero text overlapping absolute hero-visual */
+            padding-right: 360px;
+        }
+        .hero h2{margin:0;font-size:32px;color:var(--primary-blue);line-height:1.2;}
+        .hero p{margin-top:12px;color:#343a40;font-size:16px;font-weight:500;}
+
+        /* Parallax Background Visual (Now using Woosong Logo) */
+        .hero-visual{
+            width:300px;height:200px;border-radius:18px;overflow:hidden;flex-shrink:0;
+            position:absolute;right:30px;top:30px;
+            transform:translateY(var(--parallax-y, 0px));
+            transition: transform 0.1s linear;
+            display:flex; align-items:center; justify-content:center;
+            background:white;
+        }
+        .hero-visual img{
+            width:90%;
+            height:90%;
+            object-fit:contain; 
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+        }
+
+        /* Filter & Grid */
+        .filter-panel {
+            background:var(--card);
+            padding:18px;
+            border-radius:var(--radius);
+            box-shadow:0 6px 15px rgba(0, 50, 100, 0.05);
+            display:flex;
+            flex-direction:column;
+            gap:15px;
+        }
+        .filter-group label {
+            display: block;
+            font-weight: 700;
+            color: #343a40;
+            margin-bottom: 6px;
+            font-size: 15px;
+        }
+        .filter-panel input[type="text"], .filter-panel select, .filter-panel input[type="number"] {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 15px;
+            background: var(--bg);
+            transition: border-color var(--transition-speed);
+        }
+        .filter-panel select:focus, .filter-panel input:focus{border-color:var(--primary-light); outline:none;}
+        .btn-apply{
+            background:var(--primary-blue);color:white;
+            padding:10px 18px;border-radius:8px;border:0;
+            font-weight:700;cursor:pointer;
+            transition:background-color 0.2s, transform 0.2s;
+        }
+        .btn-apply:hover{background:var(--primary-light);transform:translateY(-1px);}
+        .btn-secondary {
+            background: #e9ecef;
+            color: #495057;
+            padding: 10px 18px;
+            border-radius: 8px;
+            border: 1px solid #ced4da;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-secondary:hover {background: #dee2e6;}
+        .grid{display:grid;grid-template-columns:320px 1fr;gap:24px;margin-top:24px}
+        .panel{background:var(--card);padding:24px;border-radius:var(--radius);box-shadow:var(--shadow);transition:all var(--transition-speed);}
+
+        .panel h3{color:var(--primary-blue);margin-top:0;}
+        .jobs{display:flex;flex-direction:column;gap:16px}
+        .job-card{
+            display:flex;gap:16px;align-items:center;
+            padding:18px;border:1px solid rgba(0,0,0,0.05);
+            cursor:pointer;position:relative;
+            transition:transform .22s, box-shadow .22s, border-color .22s;
+            border-radius:var(--radius);
+        }
+        .job-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0, 50, 100, 0.12);border-color:var(--primary-blue);}
+        .logo-thumb{width:68px;height:68px;border-radius:10px;overflow:hidden;flex-shrink:0;}
+        /* Use object-contain for logos that might not be square, and light padding/background */
+        .logo-thumb img{width:100%;height:100%;object-fit:contain;padding:5px;background:white;} 
+        .job-meta{flex:1}
+        .job-meta h3{margin:0;font-size:18px;font-weight:700;}
+        .job-meta p{margin:4px 0 0 0;color:var(--muted);font-size:14px;}
+        .job-actions{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+        .badge{background:var(--accent-red);color:white;padding:5px 10px;border-radius:999px;font-weight:700;font-size:12px;}
+        .btn-save {
+            position: absolute;top: 10px;right: 10px;
+            background: rgba(255, 255, 255, 0.8);border: 1px solid #ccc;border-radius: 50%;
+            width: 30px;height: 30px;display: flex;align-items: center;justify-content: center;
+            cursor: pointer;z-index: 5;transition: all 0.2s;color: #6c757d;
+        }
+        .btn-save:hover {background: #fff; border-color: var(--primary-blue); color: var(--primary-blue);}
+        .btn-save.saved {color: var(--accent-red); border-color: var(--accent-red); fill: var(--accent-red);}
+
+        /* Auth Page specific social button styling (Using image files for logos) */
+        .social-btn {
+            background: white;
+            border: 1px solid #ddd;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            color: #333;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+        .social-btn:hover {
+            background: #f8faff;
+            border-color: var(--primary-light);
+        }
+        .social-btn:nth-child(1) { /* KakaoTalk */
+            background: #FEE500;
+            border-color: #FEE500;
+            color: #3C1E1E;
+        }
+
+        /* --- Saved Jobs Page Styling --- */
+        #page-saved .jobs {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 10px 0;
+        }
+        #page-saved .job-card {
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 20px;
+            min-height: 200px; /* Ensure visual stability */
+        }
+        #page-saved .job-meta {
+            width: 100%;
+        }
+        #page-saved .logo-thumb {
+            width: 50px;
+            height: 50px;
+            margin-bottom: 10px;
+        }
+        #page-saved .job-meta h3 {
+            font-size: 16px;
+        }
+        #page-saved .job-actions {
+            width: 100%;
+            margin-top: 15px;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+        }
+        #page-saved .btn-save {
+            position: static; 
+            margin-left: 0;
+            order: 2; /* Put save button on the right */
+        }
+        /* End Saved Jobs Styling */
+
+        /* Modals, Toasts, etc. (styles omitted for brevity) */
+        .backdrop{
+            position:fixed;inset:0;background:rgba(0, 20, 40, 0.7);display:none;align-items:center;justify-content:center;z-index:200;opacity:0;transition:opacity var(--transition-speed) ease-in-out;
+        }
+        .modal{
+            width:min(900px,94%);background:var(--card);border-radius:var(--radius);padding:30px;box-shadow:0 40px 120px rgba(0, 20, 40, 0.5);transform:translateY(20px) scale(0.95);transition:transform var(--transition-speed) cubic-bezier(.2,.9,.2,1);
+        }
+        .backdrop.show{display:flex;opacity:1;}
+        .backdrop.show .modal{transform:translateY(0) scale(1);}
+        .modal-head{display:flex;gap:16px;align-items:center;padding-bottom:15px;border-bottom:1px solid #eee;}
+        .modal-head .photo{width:120px;height:80px;border-radius:10px;overflow:hidden;flex-shrink:0;}
+        .modal-head .photo img{width:100%;height:100%;object-fit:cover}
+        .modal-body{display:flex;gap:24px;margin-top:20px}
+        .modal-left{flex:1}
+        .modal-body h4{color:var(--primary-blue);margin:15px 0 5px 0;font-weight:700;}
+        .apply-form-group {margin-bottom: 15px;}
+        .apply-form-group label {display: block;font-weight: 600;color: #343a40;margin-bottom: 5px;}
+        .apply-form-group input, .apply-form-group textarea, .apply-form-group select {width: 100%;padding: 12px;border: 1px solid #dee2e6;border-radius: 8px;font-size: 15px;background: #f8faff;transition: border-color 0.2s;}
+        .page{opacity:0;transform:translateY(20px);transition:opacity .4s ease, transform .4s ease;display:none}
+        .page.active{display:block;opacity:1;transform:none}
+        .loader {
+            border: 4px solid #f3f3f3;border-top: 4px solid var(--primary-blue);border-radius: 50%;width: 40px;height: 40px;animation: spin 1s linear infinite;margin: 50px auto;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        #toast-container {
+            position: fixed;bottom: 20px;right: 20px;z-index: 300;display: flex;flex-direction: column-reverse;gap: 10px;
+        }
+        .toast {
+            background: white;color: #333;padding: 15px 20px;border-radius: 8px;box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+            opacity: 0;transform: translateX(100%);transition: all 0.4s ease-out;border-left: 5px solid var(--success-green);min-width: 300px;
+        }
+        .toast.show {opacity: 1;transform: translateX(0);}
+        .toast strong {display: block;color: var(--success-green);margin-bottom: 5px;}
+        .content-section h4{color:var(--primary-blue);border-left:3px solid var(--primary-blue);padding-left:10px;margin-top:20px;margin-bottom:10px;}
+        .visa-list{display:grid;grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));gap:15px;}
+        .visa-item{
+            background:linear-gradient(180deg,#fff,#fcfdff);
+            padding:18px;border-radius:var(--radius);
+            border:1px solid rgba(0,0,0,0.05);
+            box-shadow:0 4px 10px rgba(0,50,100,0.03);
+            transition:box-shadow .2s;
+        }
+        .visa-item:hover{box-shadow:0 8px 15px rgba(0,50,100,0.06);}
+        .visa-item strong{color:var(--primary-blue);}
+        .visa-item p{font-size:15px;margin-top:6px;line-height:1.5;}
+        
+        .faq-item{margin-bottom:20px;padding:15px;border-radius:8px;background:#fcfdff;}
+        .faq-item strong{color:#212529;display:block;margin-bottom:5px;font-size:17px;}
+        .faq-item p{margin:0;font-size:15px;color:#495057;}
+
+        /* Responsive */
+        @media(max-width:980px){
+            .grid{grid-template-columns:1fr}
+            .filter-panel {order: -1;}
+            .hero-visual{display:none}
+            .hero{padding:20px;}
+            .modal{width:96%;padding:20px;}
+            .job-actions{align-items:flex-start}
+            header{padding:14px 20px;gap:10px;}
+            nav{gap:8px;}
+            nav button{padding:8px;}
+            .btn-save {position: static; margin-left: auto; margin-top: 5px; width: 35px; height: 35px;}
+            #page-saved .job-card {flex-direction: row; align-items: center;}
+            #page-saved .job-actions {flex-direction: column; align-items: flex-end;}
+            #page-saved .badge {margin-bottom: 5px;}
+            /* Remove the desktop-only padding so text doesn't get too narrow on small screens */
+            .hero-left { padding-right: 0; }
+        }
+    </style>
+</head>
+<body onscroll="handleParallax()">
+    <svg style="display:none;">
+        <symbol id="icon-heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></symbol>
+    </svg>
+
+    <header class="transition-ease">
+        <div class="brand" onclick="showSection('jobs')">
+            <div class="logo">
+                <img src="logo.jpg" alt="Site Logo" onerror="this.src='https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=600&h=400&q=80';" />
+            </div>
+            <div>
+                <h1>PartTimeJobsKorea</h1>
+                <div class="subtitle">Student-focused work in Korea</div>
+            </div>
+        </div>
+        <nav>
+            <button id="nav-jobs" class="active transition-ease">Jobs</button>
+            <button id="nav-saved" class="transition-ease">Saved Jobs</button>
+            <button id="nav-visa" class="transition-ease">Visa Rules</button>
+            <button id="nav-faq" class="transition-ease">FAQ</button>
+            <button id="nav-login" class="transition-ease">Login</button>
+            <button id="nav-signup" class="btn-signup transition-ease">Sign up</button>
+        </nav>
+    </header>
+
+    <main>
+
+        <section id="page-jobs" class="page active transition-ease">
+            <section class="hero transition-ease">
+                <div class="hero-left">
+                    <h2>Part-time jobs, simplified and tailored for students</h2>
+                    <p>Filter by hours, language, and pay. Click a job to open a focused detail panel with clear info: shifts available, requirements, TOPIK suggestions, and how to apply.</p>
+                </div>
+                <div class="hero-visual" id="heroVisual">
+                    <!-- Use a reliable Unsplash hero fallback; if you have unnamed.jpg locally, keep it but fallback to Unsplash -->
+                    <img src="unnamed.jpg" alt="Woosong University Logo" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=600&h=400&q=80';" />
+                </div>
+            </section>
+
+            <div class="grid">
+                <aside class="filter-panel">
+                    <h3 style="margin-bottom:5px;font-size:20px;">🔍 Filter Jobs</h3>
+                    
+                    <div class="filter-group">
+                        <label for="q">Search Keyword</label>
+                        <input type="text" id="q" placeholder="Role, brand or location" oninput="applyFilters()" />
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="loc">Location</label>
+                        <select id="loc" onchange="applyFilters()">
+                            <option value="">All locations</option>
+                            <option value="Daejeon">Daejeon</option>
+                            <option value="Seoul - Hongdae">Seoul - Hongdae</option>
+                            <option value="Seoul - Gangnam">Seoul - Gangnam</option>
+                            <option value="Busan">Busan</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="hours">Shift Time</label>
+                        <select id="hours" onchange="applyFilters()">
+                            <option value="">Any shift</option>
+                            <option value="Morning">Morning</option>
+                            <option value="Evening">Evening</option>
+                            <option value="Night">Night</option>
+                            <option value="Weekend">Weekend</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="lang">Language Requirements</label>
+                        <select id="lang" onchange="applyFilters()">
+                            <option value="">Any language</option>
+                            <option value="English">English</option>
+                            <option value="Korean">Korean</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="minPay">Min Hourly Pay (KRW)</label>
+                        <input type="number" id="minPay" placeholder="Min 9,860" min="9000" oninput="applyFilters()" />
+                    </div>
+                    
+                    <button class="btn-secondary transition-ease" onclick="resetFilters()">Clear Filters</button>
+                    
+                    <div style="margin-top:10px;text-align:center;">
+                        <strong style="color:var(--primary-blue);" id="filteredCount"></strong>
+                    </div>
+                </aside>
+
+                <div>
+                    <div class="panel transition-ease">
+                        <h3 style="margin-top:0">Job Listings</h3>
+                        <div id="loading" class="loader"></div>
+                        <div class="jobs" id="jobs" style="min-height: 200px;"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-saved" class="page transition-ease">
+            <div class="panel transition-ease">
+                <h3 style="margin-top:0;color:var(--accent-red)">❤️ Your Saved Jobs</h3>
+                <p style="color:var(--muted);">These are the listings you've marked as favorites. You can view details or apply directly from here.</p>
+                <div class="jobs" id="saved-jobs">
+                    </div>
+                <p id="no-saved-jobs" style="text-align:center;color:var(--muted);padding:30px; display:none;">
+                    You haven't saved any jobs yet. Browse the **Jobs** section to find some!
+                </p>
+            </div>
+        </section>
+
+        <section id="page-visa" class="page transition-ease">
+            <div class="panel transition-ease">
+                <h3 style="margin-top:0;color:var(--primary-blue)">🇰🇷 Visa & Work Rules — Stay Compliant and Secure</h3>
+                <p style="color:var(--muted);">Understanding Korean visa regulations is crucial for working part-time. The permitted hours vary significantly based on your visa type and academic progress. Always prioritize confirmation with your university's International Office before accepting a job.</p>
+                
+                <div class="content-section">
+                    <h4>Student Visa Categories (D-2)</h4>
+                    <div class="visa-list">
+                        <div class="visa-item transition-ease">
+                            <strong>Undergraduate (D-2-2) & College (D-2-1)</strong>
+                            <p style="color:var(--muted)">Semester Limit: **Max 20 hours per week**. <br>Vacation Limit: **Unlimited** (Full-time) with required university permission.</p>
+                        </div>
+                        <div class="visa-item transition-ease">
+                            <strong>Master's (D-2-3) & Doctoral (D-2-4)</strong>
+                            <p style="color:var(--muted)">Semester Limit: **Max 30 hours per week** (Higher limit due to research focus). <br>Vacation Limit: **Unlimited** (Full-time) with required university permission.</p>
+                        </div>
+                        <div class="visa-item transition-ease">
+                            <strong>TOPIK Score Impact</strong>
+                            <p style="color:var(--muted)">Students with **TOPIK 4 or higher** may be eligible for slightly higher semester limits (e.g., 25 hours for undergrads), depending on current immigration policy.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="content-section">
+                    <h4>Language Program & Other Study Visas (D-4)</h4>
+                    <div class="visa-list">
+                        <div class="visa-item transition-ease">
+                            <strong>Language Program (D-4-1)</strong>
+                            <p style="color:var(--muted)">Work is highly restricted: Only permitted **6 months after arrival**. The limit is usually **Max 20 hours per week**, but requires high attendance (90%+) and institution approval. Many language schools **forbid** part-time work.</p>
+                        </div>
+                        <div class="visa-item transition-ease">
+                            <strong>Internship/Training (D-4-7)</strong>
+                            <p style="color:var(--muted)">This visa is job-specific. Any work done must be directly related to the internship/training program outlined in the visa application.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="content-section">
+                    <h4>⚠️ Penalties for Visa Violations</h4>
+                    <div class="visa-list">
+                        <div class="visa-item transition-ease" style="border-left: 5px solid var(--accent-red); background: #fff8f8;">
+                            <strong>Minor Overstay/Overwork (First Offense)</strong>
+                            <p style="color:var(--muted);font-weight:700;">Typically results in a **fine (penalty fee)** and a **stern warning**. This may also prevent you from extending your current visa or applying for a new one smoothly.</p>
+                        </div>
+                        <div class="visa-item transition-ease" style="border-left: 5px solid var(--accent-red); background: #fff8f8;">
+                            <strong>Major or Repeated Violation</strong>
+                            <p style="color:var(--muted);font-weight:700;">Can lead to **visa cancellation/revocation**, enforced **departure (deportation)**, and a **re-entry ban** (usually 1 to 5 years). This is a severe consequence.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h4>Required Documents Checklist</h4>
+                    <ol style="color:#495057;margin:8px 0 0 16px;line-height:1.8;">
+                        <li>**Passport & ARC (Alien Registration Card):** For identity verification.</li>
+                        <li>**Work Permit Letter (from University):** Official letter granting permission to work part-time.</li>
+                        <li>**Job Offer/Contract:** Signed document detailing specific work hours, pay, and duration.</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="page-faq" class="page transition-ease">
+            <div class="panel transition-ease">
+                <h3 style="margin-top:0;color:var(--primary-blue)">❓ Frequently Asked Questions (FAQ)</h3>
+                
+                <div class="content-section">
+                    <div class="faq-item">
+                        <strong>Can I work more than the allowed hours per week during the semester?</strong>
+                        <p><strong>Strictly no.</strong> The allowed hours (20 or 30 hours for D-2, depending on your level) are legal limits set by the Ministry of Justice. Exceeding this limit is a visa violation that can lead to fines and, in severe cases, deportation. Only during official university vacations are you permitted to work full-time (unlimited hours), and only with prior university approval.</p>
+                    </div>
+                    <div class="faq-item">
+                        <strong>Is a TOPIK certificate always required for part-time jobs?</strong>
+                        <p><strong>It depends heavily on the role.</strong> Customer-facing roles (Barista, Server) that require communicating with the public often require at least **TOPIK 2 or higher** for basic Korean skills. Back-of-house roles (Kitchen Assistant, Stocker) usually have no TOPIK requirement, but basic Korean is always helpful for team communication.</p>
+                    </div>
+                    <div class="faq-item">
+                        <strong>How should I handle taxes and pay slips (급여명세서)?</strong>
+                        <p>Part-time earnings are subject to local income tax and resident tax. Your employer must provide a detailed pay slip (**급여명세서**). Ensure the pay rate and hours match your agreement. Keep all slips; you will need them for year-end tax settlements or future visa extensions.</p>
+                    </div>
+                    <div class="faq-item">
+                        <strong>Are the job listings on this site verified for legitimacy?</strong>
+                        <p>We aim for high quality, but students must always apply caution. We recommend: 1) Checking the company's registration number, 2) Visiting the physical location, and 3) **Never paying any 'fee'** to start work. Report any suspicious listings to us immediately.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-auth" class="page transition-ease">
+            <div class="panel transition-ease" style="max-width:400px;margin:0 auto;text-align:center;">
+                <h3 style="margin-top:0;color:var(--primary-blue)" id="authTitle">Login</h3>
+                <p style="color:var(--muted);margin-bottom:20px;">Join Korea's largest student job community.</p>
+
+                <div class="social-login" style="display:flex;flex-direction:column;gap:12px;">
+                    <div class="social-btn transition-ease" onclick="fakeAuth('KakaoTalk')">
+                        <img src="KakaoTalk_logo.svg.png" alt="KakaoTalk" style="width:20px;height:20px;margin-right:10px;" onerror="this.style.display='none'"/>
+                        Continue with KakaoTalk
+                    </div>
+                    <div class="social-btn transition-ease" onclick="fakeAuth('Google')">
+                        <img src="google.png" alt="Google" style="width:20px;height:20px;margin-right:10px;" onerror="this.style.display='none'"/>
+                        Continue with Google
+                    </div>
+                    <div class="social-btn transition-ease" onclick="fakeAuth('Apple')">
+                        <img src="apple.png" alt="Apple" style="width:20px;height:20px;margin-right:10px;filter:invert(1);" onerror="this.style.display='none'"/>
+                        Continue with Apple
+                    </div>
+                </div>
+
+                <div style="margin:20px 0;font-weight:600;color:var(--muted);border-bottom:1px solid #eee;line-height:0;">
+                    <span style="background:white;padding:0 10px;">OR</span>
+                </div>
+                
+                <div style="margin-top:12px;display:flex;flex-direction:column;gap:12px">
+                    <input id="authEmail" placeholder="Email Address" style="padding:14px;border-radius:10px;border:1px solid #dee2e6;background:#f8faff;" />
+                    <input id="authPass" placeholder="Password" type="password" style="padding:14px;border-radius:10px;border:1px solid #dee2e6;background:#f8faff;" />
+                    <div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn-apply transition-ease" onclick="fakeAuth()">Submit</button></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <div class="backdrop transition-ease" id="backdrop">
+        <div class="modal transition-ease" role="dialog" aria-modal="true" id="jobModal">
+             <div class="modal-head">
+                <div class="photo" id="modalPhoto"><img src="" alt="company" onerror="this.src='https://images.unsplash.com/photo-1542838132-92c78ae71e9c?auto=format&fit=crop&w=600&h=400&q=80';" /></div>
+                <div>
+                    <h3 id="modalTitle" style="margin:0;font-size:24px;font-weight:700;"></h3>
+                    <div id="modalSub" style="color:var(--muted);margin-top:4px;font-size:15px;"></div>
+                </div>
+                <div style="margin-left:auto;display:flex;gap:16px;align-items:center">
+                    <div id="modalPay" style="font-weight:800;color:var(--accent-red);font-size:20px;"></div>
+                    <button onclick="closeModal('jobModal')" style="background:transparent;border:0;font-size:24px;cursor:pointer;color:var(--muted);padding:0;">&times;</button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="modal-left">
+                    <h4 style="margin-top:0;">About the role</h4>
+                    <p id="modalDesc"></p>
+                    
+                    <h4>Shifts & schedule</h4>
+                    <p id="modalShifts"></p>
+                    
+                    <h4>Requirements</h4>
+                    <ul id="modalReq"></ul>
+                    
+                    <h4>TOPIK guidance</h4>
+                    <p id="modalTopik" style="border-left:4px solid #f8d7da;padding-left:10px;background:#fff8f9;"></p>
+                </div>
+                <div style="width:260px;flex-shrink:0;">
+                    <div style="background:#f0faff;padding:18px;border-radius:12px;border:1px solid #e0f0ff;">
+                        <div style="font-weight:800;color:var(--primary-blue);font-size:18px;" id="modalCompany"></div>
+                        <div style="color:var(--muted);margin-top:6px" id="modalLocation"></div>
+                        <div style="margin-top:16px;display:flex;flex-direction:column;gap:10px;">
+                            <button class="btn-apply transition-ease" id="applyBtn" style="width:100%;">Apply Now</button>
+                            <button class="btn-secondary transition-ease" id="modalSaveBtn" style="width:100%;" onclick="toggleSave(currentJobId, true)">Save Job</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="backdrop transition-ease" id="applyBackdrop">
+        <div class="modal transition-ease" role="dialog" aria-modal="true" id="applyModal" style="max-width: 600px;">
+            <div class="modal-head">
+                <div>
+                    <h3 style="margin:0;font-size:24px;font-weight:700;">Apply for <span id="applyJobTitle" style="color:var(--primary-blue);"></span></h3>
+                    <div style="color:var(--muted);margin-top:4px;font-size:15px;">Please provide the required details.</div>
+                </div>
+                <button onclick="closeModal('applyBackdrop')" style="background:transparent;border:0;font-size:24px;cursor:pointer;color:var(--muted);padding:0;margin-left:auto;">&times;</button>
+            </div>
+            <div class="modal-body" style="display:block;">
+                <form id="applicationForm" onsubmit="submitApplication(event)">
+                    <div class="apply-form-group">
+                        <label for="applicantName">Full Name</label>
+                        <input type="text" id="applicantName" required placeholder="e.g. Kim Minji" />
+                    </div>
+                    <div class="apply-form-group">
+                        <label for="applicantEmail">Email Address</label>
+                        <input type="email" id="applicantEmail" required placeholder="name@email.com" />
+                    </div>
+                    <div class="apply-form-group">
+                        <label for="applicantVisa">Visa Type (e.g., D-2, F-4)</label>
+                        <input type="text" id="applicantVisa" required placeholder="D-2" />
+                    </div>
+                    <div class="apply-form-group">
+                        <label for="applicantTopik">TOPIK Level (Optional)</label>
+                        <select id="applicantTopik">
+                            <option value="">N/A</option>
+                            <option value="1">TOPIK 1 (Level 1-2)</option>
+                            <option value="2">TOPIK 2 (Level 3-6)</option>
+                        </select>
+                    </div>
+                    <div class="apply-form-group">
+                        <label for="applicantHours">Desired Weekly Hours (Max 20 during semester)</label>
+                        <input type="number" id="applicantHours" required min="1" max="20" value="15" />
+                    </div>
+                    <div class="apply-form-group">
+                        <label for="applicantMessage">Message to Employer</label>
+                        <textarea id="applicantMessage" rows="4" placeholder="Briefly state why you're a good fit for this role..."></textarea>
+                    </div>
+                    <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:20px;">
+                        <button type="button" class="btn-secondary transition-ease" onclick="closeModal('applyBackdrop')">Cancel</button>
+                        <button type="submit" class="btn-apply transition-ease">Submit Application</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div id="toast-container"></div>
+
+
+    <script>
+        // Mapped logos (Your uploaded files)
+        const companyLogoMap = {
+            // Local logos you uploaded
+            'PartTimeJobsKorea': 'logo.jpg',
+            'WoosongUniversityHero': 'unnamed.jpg',
+            'KakaoTalk': 'KakaoTalk_logo.svg.png',
+            'Apple': 'apple.png',
+            'Google': 'google.png',
+            'GS25 Daejeon': 'gs.jpg',
+            'GS25 Hongdae': 'gs.jpg',
+            'CU Daejeon': 'cu.png',
+            'H-Mart Daejeon': 'hmart.png',
+
+            // FIXED — clean, square logos (guaranteed visible)
+            'DailyMart Daejeon': 'https://images.unsplash.com/photo-1586201375761-83865001e31b?auto=format&fit=crop&w=300&h=300&q=80',
+            'Tomato Cafe Daejeon': 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=300&h=300&q=80',
+            'K-Toast Daejeon': 'https://images.unsplash.com/photo-1588195544539-a7f57779b4c7?auto=format&fit=crop&w=300&h=300&q=80',
+            '24 Convenience Daejeon': 'https://images.unsplash.com/photo-1585386959984-a4155222b010?auto=format&fit=crop&w=300&h=300&q=80',
+            'Sunny Side Diner Daejeon': 'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=300&h=300&q=80',
+            'Corner Bakery Daejeon': 'https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=300&h=300&q=80',
+            'MiniMart Daejeon': 'https://images.unsplash.com/photo-1542838132-92c78ae71e9c?auto=format&fit=crop&w=300&h=300&q=80',
+            'GreenBite Kitchen Daejeon': 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=300&h=300&q=80',
+           
+    // Night Shift Attendant + Cashier
+            'DailyMart Daejeon': 'https://images.unsplash.com/photo-1585386959984-a4155222b010?auto=format&fit=crop&w=300&h=300&q=85',
+
+    // Cashier-specific company if separate
+            'DailyMart Cashier Daejeon': 'https://images.unsplash.com/photo-1556740749-887f6717d7e4?auto=format&fit=crop&w=300&h=300&q=85',
+
+    // — rest of your logos stay exactly the same —
+
+
+            // Seoul cafés
+            'BlueBird Cafe Hongdae': 'https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=300&h=300&q=80',
+            'Express Cafe Gangnam': 'https://images.unsplash.com/photo-1453614512568-c4024d13c247?auto=format&fit=crop&w=300&h=300&q=80'
+        };
+
+
+        const jobs = [
+            {id:1,company:'DailyMart Daejeon',role:'Night Shift Attendant',location:'Daejeon',hours:'Night (22:00-06:00)',pay:13000,lang:'English, Korean',photo:companyLogoMap['DailyMart Daejeon'],desc:'Night stocking, cashier. Good for students who can work late and independently. This position offers the highest hourly pay due to late hours.',req:['Student ID','Visa page','Able to work nights','Reliable and punctual'],topik:'TOPIK not required, but basic Korean useful for local customers.'},
+            {id:2,company:'Tomato Cafe Daejeon',role:'Barista / Cafe Assistant',location:'Daejeon',hours:'Morning/Weekend',pay:11000,lang:'English, Korean',photo:companyLogoMap['Tomato Cafe Daejeon'],desc:'Coffee prep, cashier and light baking. A friendly, English-friendly environment near the university campus.',req:['Customer service skills','Basic coffee training preferred','Friendly and energetic'],topik:'TOPIK 1-2 recommended for taking orders.'},
+            {id:3,company:'CU Daejeon',role:'Store Clerk',location:'Daejeon',hours:'Evening',pay:9800,lang:'Korean',photo:companyLogoMap['CU Daejeon'],desc:'Cashier and stocking duties at a busy university convenience store.',req:['Friendly manner','Cash handling experience','Can work until midnight'],topik:'Basic Korean required for customer interaction.'},
+            {id:4,company:'GS25 Daejeon',role:'Store Clerk',location:'Daejeon',hours:'Evening/Night',pay:11800,lang:'English',photo:companyLogoMap['GS25 Daejeon'], desc:'Customer service and stocking. High volume store near a busy bus stop.',req:['Friendly manner','Cash handling experience','Can work until midnight'],topik:'Basic Korean helpful for local customers.'},
+            {id:5,company:'H-Mart Daejeon',role:'Stock Assistant',location:'Daejeon',hours:'Morning',pay:10900,lang:'Korean, English',photo:companyLogoMap['H-Mart Daejeon'],desc:'Stock replenishment and light inventory duties. Physical role, focused on efficiency in a large Korean grocery store.',req:['Physical stamina','Early morning availability','Attention to detail'],topik:'Not required'},
+            {id:6,company:'Sunny Side Diner Daejeon',role:'Server',location:'Daejeon',hours:'Evening',pay:11700,lang:'Korean, English',photo:companyLogoMap['Sunny Side Diner Daejeon'],desc:'Customer-facing server role with tips. Requires handling orders and communicating with the kitchen.',req:['Customer service skills','Able to work evenings and weekends','Experience with POS system a plus'],topik:'TOPIK 2 recommended for clear communication with Korean customers.'},
+            {id:7,company:'Corner Bakery Daejeon',role:'Baker Assistant',location:'Daejeon',hours:'Morning',pay:12500,lang:'Korean',photo:companyLogoMap['Corner Bakery Daejeon'],desc:'Baking prep and morning shifts. Must follow recipes precisely.',req:['Early morning availability (from 5 AM)','Attention to detail','Food safety awareness'],topik:'Not required'},
+            {id:8,company:'MiniMart Daejeon',role:'Cashier',location:'Daejeon',hours:'Evening',pay:10000,lang:'Korean',photo:companyLogoMap['MiniMart Daejeon'],desc:'Evening cashier role in a small local market.',req:['Cash handling','Quick learner','Reliable'],topik:'Basic Korean preferred for customer interaction.'},
+            {id:9,company:'GreenBite Kitchen Daejeon',role:'Prep Cook',location:'Daejeon',hours:'Morning',pay:11200,lang:'Korean',photo:companyLogoMap['GreenBite Kitchen Daejeon'],desc:'Prep for breakfast service. Involves chopping, washing, and preparing ingredients according to daily menu.',req:['Food safety awareness','Knife skills a bonus','Comfortable working independently'],topik:'Not required'},
+            {id:10,company:'BlueBird Cafe Hongdae',role:'Barista',location:'Seoul - Hongdae',hours:'Weekend',pay:12100,lang:'English, Korean',photo:companyLogoMap['BlueBird Cafe Hongdae'],desc:'Weekend barista with customer service. Located in a tourist hotspot with high English-speaking customer volume.',req:['Barista skills preferred'],topik:'TOPIK 2 helpful'},
+            {id:11,company:'GS25 Hongdae',role:'Convenience Store Staff',location:'Seoul - Hongdae',hours:'Evening',pay:11500,lang:'Korean, Basic English',photo:companyLogoMap['GS25 Hongdae'], desc:'Cashier, shelf-stocking. Busy location requiring fast service and attention to detail.',req:['Customer service'],topik:'Basic Korean required'},
+            {id:12,company:'Express Cafe Gangnam',role:'Barista',location:'Seoul - Gangnam',hours:'Weekend',pay:13500,lang:'English, Korean',photo:companyLogoMap['Express Cafe Gangnam'],desc:'High-pay weekend barista role in the heart of Gangnam business district. Requires high level of service.',req:['2+ years Barista experience preferred'],topik:'TOPIK 3 recommended'}
+        ];
+
+
+        let currentJobId = null;
+        let savedJobs = JSON.parse(localStorage.getItem('savedJobs')) || [];
+
+        // --- ENHANCEMENT: Parallax Scroll Effect ---
+        const heroVisual = document.getElementById('heroVisual');
+        function handleParallax() {
+            if (!heroVisual) return;
+            const scrollPos = window.scrollY;
+            const offset = scrollPos * 0.2; // Adjust speed here (20% of scroll)
+            heroVisual.style.setProperty('--parallax-y', `${offset}px`);
+        }
+        window.addEventListener('scroll', handleParallax);
+        handleParallax();
+
+
+        // --- NAVIGATION & PAGES ---
+        const pageIds = {jobs:'page-jobs', saved:'page-saved', visa:'page-visa', faq:'page-faq', auth:'page-auth'};
+        function showSection(key){
+            Object.values(pageIds).forEach(id=>{ const el=document.getElementById(id); if(!el) return; el.classList.remove('active'); el.style.display='none'; });
+            const target = document.getElementById(pageIds[key]); if(!target) return; target.style.display='block'; 
+            requestAnimationFrame(()=>{ target.classList.add('active'); });
+            
+            // nav buttons
+            document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+            const map = {jobs:'nav-jobs', saved:'nav-saved', visa:'nav-visa', faq:'nav-faq', auth:'nav-login'}; 
+            if(map[key]) document.getElementById(map[key]).classList.add('active');
+            if(key === 'auth') {
+                document.getElementById('nav-login').classList.add('active');
+            }
+            if (key === 'jobs') {
+                applyFilters();
+            }
+            if (key === 'saved') {
+                renderSavedJobs();
+            }
+        }
+        document.getElementById('nav-jobs').addEventListener('click',()=>showSection('jobs'));
+        document.getElementById('nav-saved').addEventListener('click',()=>showSection('saved'));
+        document.getElementById('nav-visa').addEventListener('click',()=>showSection('visa'));
+        document.getElementById('nav-faq').addEventListener('click',()=>showSection('faq'));
+        document.getElementById('nav-login').addEventListener('click',()=>{document.getElementById('authTitle').textContent='Login';showSection('auth')});
+        document.getElementById('nav-signup').addEventListener('click',()=>{document.getElementById('authTitle').textContent='Sign up';showSection('auth')});
+
+
+        // --- JOB LISTING & FILTERING LOGIC ---
+        const jobsEl = document.getElementById('jobs'); 
+        const loadingEl = document.getElementById('loading');
+        const countEl = document.getElementById('filteredCount');
+
+        function getJobImageSource(job) {
+            // Check the map first for uploaded files, otherwise use the job's photo field (which is now a working URL/placeholder)
+            return companyLogoMap[job.company] || job.photo || 'https://images.unsplash.com/photo-1542838132-92c78ae71e9c?auto=format&fit=crop&w=600&h=400&q=80'; // Fallback
+        }
+
+        function render(list, containerId='jobs'){ 
+            const containerEl = document.getElementById(containerId);
+            containerEl.innerHTML=''; 
+            if(containerId === 'jobs') loadingEl.style.display = 'none';
+            if(containerId === 'jobs') countEl.textContent = `${list.length} Listings Found`;
+            
+
+            if (list.length === 0) {
+                if (containerId === 'jobs') {
+                    containerEl.innerHTML = '<p style="text-align:center;color:var(--muted);padding:30px;">No jobs matched your filters. Try widening your search!</p>';
+                } else if (containerId === 'saved-jobs') {
+                    document.getElementById('no-saved-jobs').style.display = 'block';
+                }
+                return;
+            } else if (containerId === 'saved-jobs') {
+                document.getElementById('no-saved-jobs').style.display = 'none';
+            }
+
+
+            list.forEach(j=>{
+                const isSaved = savedJobs.includes(j.id);
+                const card = document.createElement('div'); card.className='job-card transition-ease';
+                
+                // Determine photo source (using the new utility function)
+                const imgSrc = getJobImageSource(j);
+
+                card.innerHTML = `
+                    <div class='btn-save transition-ease ${isSaved ? 'saved' : ''}' onclick='event.stopPropagation(); toggleSave(${j.id})'>
+                        <svg width="18" height="18" viewBox="0 0 24 24"><use href="#icon-heart"/></svg>
+                    </div>
+                    <div class='logo-thumb'><img src='${imgSrc}' alt='${j.company}' loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1542838132-92c78ae71e9c?auto=format&fit=crop&w=600&h=400&q=80';" /></div>
+                    <div class='job-meta'>
+                        <h3>${j.role}</h3>
+                        <p>${j.company} • ${j.location}</p>
+                        <p style='margin-top:4px;color:var(--muted);font-size:13px;'>${j.hours} • <strong style="color:var(--primary-blue)">₩${j.pay.toLocaleString()} / hr</strong> • ${j.lang}</p>
+                    </div>
+                    <div class='job-actions'>
+                        <div class='badge'>${j.location.split(' ')[0]}</div>
+                        <button class='btn-apply transition-ease' style='padding:8px 12px' onclick='event.stopPropagation(); openJobModal(${j.id})'>View Details</button>
+                    </div>`;
+                
+                card.addEventListener('click', () => openJobModal(j.id));
+                containerEl.appendChild(card);
+            });
+        }
+        
+        function applyFilters(){
+            loadingEl.style.display = 'block'; 
+            jobsEl.innerHTML = '';
+            
+            const q = document.getElementById('q').value.toLowerCase();
+            const loc = document.getElementById('loc').value;
+            const hrs = document.getElementById('hours').value;
+            const lang = document.getElementById('lang').value;
+            const minPayStr = document.getElementById('minPay').value;
+            const minPay = minPayStr ? parseInt(minPayStr) : 0;
+
+            setTimeout(() => {
+                const out = jobs.filter(j => { 
+                    const roleLower = j.role.toLowerCase();
+                    const companyLower = j.company.toLowerCase();
+                    const locationLower = j.location.toLowerCase();
+                    const hoursLower = j.hours.toLowerCase();
+                    const langLower = j.lang.toLowerCase();
+
+                    if (q && !(roleLower.includes(q) || companyLower.includes(q) || locationLower.includes(q))) return false; 
+                    if (loc && j.location.indexOf(loc) === -1) return false; 
+                    if (hrs && hoursLower.indexOf(hrs.toLowerCase()) === -1) return false; 
+                    if (lang && langLower.indexOf(lang.toLowerCase()) === -1) return false; 
+                    if (minPay && j.pay < minPay) return false;
+
+                    return true; 
+                }); 
+                render(out, 'jobs');
+            }, 300);
+        }
+
+        function renderSavedJobs() {
+            // Filter the full job list to only include saved job IDs
+            const savedJobList = jobs.filter(j => savedJobs.includes(j.id));
+            render(savedJobList, 'saved-jobs');
+        }
+
+        function resetFilters() {
+            document.getElementById('q').value = '';
+            document.getElementById('loc').value = '';
+            document.getElementById('hours').value = '';
+            document.getElementById('lang').value = '';
+            document.getElementById('minPay').value = '';
+            applyFilters();
+        }
+
+        // --- ENHANCEMENT: Job Saving Logic ---
+        function toggleSave(jobId, isModal = false) {
+            jobId = parseInt(jobId);
+            const index = savedJobs.indexOf(jobId);
+
+            if (index > -1) {
+                savedJobs.splice(index, 1);
+                showToast(`Job unsaved.`, 'Removed from your list.');
+            } else {
+                savedJobs.push(jobId);
+                showToast(`Job Saved!`, 'Check the Saved Jobs section.');
+            }
+            
+            localStorage.setItem('savedJobs', JSON.stringify(savedJobs));
+            
+            // Re-render lists if they are active
+            if (document.getElementById('page-jobs').classList.contains('active')) {
+                applyFilters(); // Re-renders the job listing to update heart icons
+            }
+            if (document.getElementById('page-saved').classList.contains('active')) {
+                renderSavedJobs(); // Re-renders the saved listing to remove the job
+            }
+
+            if (isModal) {
+                updateModalSaveButton(jobId);
+            }
+        }
+        
+        function updateModalSaveButton(jobId) {
+            const btn = document.getElementById('modalSaveBtn');
+            const isSaved = savedJobs.includes(jobId);
+            if (isSaved) {
+                btn.textContent = 'Unsave Job';
+                btn.classList.add('btn-apply');
+                btn.classList.remove('btn-secondary');
+            } else {
+                btn.textContent = 'Save Job';
+                btn.classList.remove('btn-apply');
+                btn.classList.add('btn-secondary');
+            }
+        }
+
+
+        // --- MODAL HANDLING ---
+        const jobBackdrop = document.getElementById('backdrop');
+        const applyBackdrop = document.getElementById('applyBackdrop');
+
+        function openJobModal(id){ 
+            const j = jobs.find(x=>x.id===id); if(!j) return; 
+            currentJobId = id;
+            document.getElementById('modalTitle').textContent = j.role; 
+            document.getElementById('modalSub').textContent = `${j.company} • ${j.location}`; 
+            document.getElementById('modalPay').textContent = `₩${j.pay.toLocaleString()}/hr`; 
+            document.getElementById('modalDesc').textContent = j.desc; 
+            document.getElementById('modalShifts').textContent = j.hours; 
+            const reqEl = document.getElementById('modalReq'); 
+            reqEl.innerHTML=''; 
+            j.req.forEach(r=>{ const li=document.createElement('li'); li.textContent=r; reqEl.appendChild(li); }); 
+            document.getElementById('modalCompany').textContent = j.company; 
+            document.getElementById('modalLocation').textContent = j.location; 
+            
+            // Set modal photo source (using the new utility function)
+            const imgSrc = getJobImageSource(j);
+            document.querySelector('#modalPhoto img').src = imgSrc; 
+            
+            document.getElementById('modalTopik').textContent = `TOPIK Guidance: ${j.topik}`; 
+
+            updateModalSaveButton(j.id);
+            
+            document.getElementById('applyBtn').onclick = ()=>{ 
+                closeModal('jobModal');
+                openApplyModal(j.role);
+            }; 
+            
+            jobBackdrop.classList.add('show'); 
+            document.body.style.overflow='hidden'; 
+        }
+
+        function openApplyModal(jobTitle) {
+            document.getElementById('applyJobTitle').textContent = jobTitle;
+            applyBackdrop.classList.add('show');
+            document.body.style.overflow='hidden'; 
+        }
+
+        function closeModal(id){ 
+            const targetEl = id === 'jobModal' || id === 'backdrop' ? jobBackdrop : applyBackdrop;
+            targetEl.classList.remove('show');
+
+            setTimeout(() => {
+                if(!jobBackdrop.classList.contains('show') && !applyBackdrop.classList.contains('show')) {
+                    document.body.style.overflow='auto'; 
+                }
+            }, 300);
+        }
+        
+        jobBackdrop.addEventListener('click', (e)=>{ if(e.target===jobBackdrop) closeModal('backdrop'); });
+        applyBackdrop.addEventListener('click', (e)=>{ if(e.target===applyBackdrop) closeModal('applyBackdrop'); });
+
+
+        function fakeAuth(provider='Email/Password'){ 
+            showToast(`${provider} Login Success`, 'Welcome back to PartTimeJobsKorea!');
+            showSection('jobs'); 
+        }
+
+        // --- Submission with Toast Notification ---
+        function submitApplication(event) {
+            event.preventDefault();
+            const jobTitle = document.getElementById('applyJobTitle').textContent;
+            const name = document.getElementById('applicantName').value;
+            
+            showToast('Application Sent!', `You successfully applied for ${jobTitle}. The employer will be in touch.`);
+            
+            document.getElementById('applicationForm').reset();
+            closeModal('applyBackdrop');
+        }
+
+        function showToast(title, message, duration = 4000) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = `<strong>${title}</strong><p>${message}</p>`;
+
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.add('show');
+            }, 50);
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => {
+                    container.removeChild(toast);
+                }, 400);
+            }, duration);
+        }
+
+
+        // initial load
+        document.addEventListener('DOMContentLoaded', () => {
+            applyFilters();
+            showSection('jobs'); 
+        });
+    </script>
+</body>
+</html>
